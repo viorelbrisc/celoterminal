@@ -28,6 +28,7 @@ import TransferHistory from './transfer-history'
 import AppContainer from '../../components/app-container'
 import AppSection from '../../components/app-section'
 import TransferTab from './transfer-tab'
+import ReceiveUSDC from './receive-usdc'
 import TransferFromTab from './transfer-from-tab'
 import ApprovalsTab from './approvals-tab'
 import HiddenProgress from './hidden-progress'
@@ -215,6 +216,7 @@ const SendReceiveApp = (props: {
 								&nbsp;(~{fmtAmount(fetched.asCoreErc20.amount, coreErc20Decimals)} {fetched.asCoreErc20.coreErc20})
 							</Typography>}
 					</Typography>
+					<ReceiveUSDC key={selectedAddress} account={props.selectedAccount} />
 				</Box>
 			</AppSection>
 
