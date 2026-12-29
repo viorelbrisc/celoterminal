@@ -58,3 +58,23 @@ test('accepts zero and exact integer balances, rejects invalid or failed reads',
 	}
 	await expect(readDepositBalance(42220, address, token(''))).rejects.toThrow('offline')
 })
+
+test('closing during the chain check skips the token and balance calls', async () => {
+	const token = {
+		decimals: async () => { throw new Error('unexpected decimals read') },
+		balanceOf: async () => { throw new Error('unexpected balance read') },
+	}
+	await expect(readDepositBalance(42220, address, token, () => true)).rejects.toThrow('cancelled')
+})
+
+test('changing accounts during the token check skips the old balance call', async () => {
+	let cancelled = false
+	const token = {
+		decimals: async () => {
+			cancelled = true
+			return 6
+		},
+		balanceOf: async () => { throw new Error('unexpected balance read') },
+	}
+	await expect(readDepositBalance(42220, address, token, () => cancelled)).rejects.toThrow('cancelled')
+})

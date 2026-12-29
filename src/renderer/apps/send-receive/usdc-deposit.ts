@@ -31,9 +31,12 @@ export async function readDepositBalance(
 	chainId: number,
 	address: string,
 	token: { decimals: () => Promise<number>, balanceOf: (address: string) => Promise<BigNumber> },
+	isCancelled: () => boolean = () => false,
 ): Promise<BigNumber> {
 	if (chainId.toString() !== mainnetChainId) throw new Error('Expected Celo mainnet')
+	if (isCancelled()) throw new Error('Deposit check cancelled')
 	if (await token.decimals() !== 6) throw new Error('Unexpected USDC decimals')
+	if (isCancelled()) throw new Error('Deposit check cancelled')
 	const balance = await token.balanceOf(address)
 	if (!balance.isInteger() || balance.isNegative()) throw new Error('Invalid USDC balance')
 	return balance

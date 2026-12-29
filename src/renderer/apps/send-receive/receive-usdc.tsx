@@ -1,5 +1,4 @@
 import { clipboard } from 'electron'
-import type { ContractKit } from '@celo/contractkit'
 import BigNumber from 'bignumber.js'
 import * as React from 'react'
 import {
@@ -21,8 +20,8 @@ const ReceiveDialog = (props: { address: string, onClose: () => void }): JSX.Ele
 	const [copied, setCopied] = React.useState(false)
 	const [initial, setInitial] = React.useState<BigNumber>()
 	const { fetched, isFetching, fetchError, refetch } = useOnChainState(React.useCallback(
-		async (kit: ContractKit) => readDepositBalance(
-			await kit.web3.eth.getChainId(), address, new Erc20Contract(kit, celoUSDC)
+		async (kit, { isCancelled }) => readDepositBalance(
+			await kit.web3.eth.getChainId(), address, new Erc20Contract(kit, celoUSDC), isCancelled
 		), [address]
 	), { noErrorPropagation: true, autoRefetchSecs: 0 })
 	React.useEffect(() => {
